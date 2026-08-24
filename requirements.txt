@@ -1,0 +1,10 @@
+numpy
+pandas
+matplotlib
+fastapi
+uvicorn
+pydantic
+requests
+scikit-learn
+pytest
+rich

@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>LLM Inference Pipeline</title>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; margin: 0; background: #0b1020; color: #f5f7fb; }
+    main { max-width: 1100px; margin: auto; padding: 48px; }
+    h1 { font-size: 48px; margin-bottom: 8px; }
+    h2 { margin-top: 44px; color: #9bd4ff; }
+    .subtitle { color: #b9c3d5; font-size: 20px; }
+    .panel { background: #131b33; border: 1px solid #263453; border-radius: 24px; padding: 28px; margin: 28px 0; box-shadow: 0 18px 45px rgba(0,0,0,.35); }
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; align-items: center; }
+    .box { background: #1c2948; border: 1px solid #446087; border-radius: 18px; padding: 18px; text-align: center; min-height: 70px; display:flex; align-items:center; justify-content:center; }
+    .arrow { text-align:center; color:#86e1ff; font-size:32px; }
+    .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:20px; }
+    .code { background:#050816; border-radius:14px; padding:18px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color:#c8f7c5; }
+    .meter { height: 18px; background:#263453; border-radius: 18px; overflow:hidden; margin: 8px 0 18px; }
+    .fill1 { height:100%; width:85%; background:#9bd4ff; }
+    .fill2 { height:100%; width:35%; background:#b6f09c; }
+    .label { color:#b9c3d5; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>LLM Inference Pipeline</h1>
+  <p class="subtitle">What happens between pressing Enter and watching tokens stream back.</p>
+
+  <section class="panel">
+    <h2>1. The serving path</h2>
+    <div class="flow">
+      <div class="box">Prompt</div><div class="arrow">→</div><div class="box">Tokenize</div><div class="arrow">→</div><div class="box">Prefill</div>
+      <div class="box">KV Cache</div><div class="arrow">←</div><div class="box">Decode Loop</div><div class="arrow">←</div><div class="box">Next Token</div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <h2>Prefill</h2>
+      <p>Reads the full prompt and builds the first attention state. Long context makes this expensive because tokens interact with prior tokens.</p>
+      <p class="label">Compute intensity</p><div class="meter"><div class="fill1"></div></div>
+      <p class="code">Prompt tokens → Q/K/V → attention → first logits</p>
+    </div>
+    <div class="panel">
+      <h2>Decode</h2>
+      <p>Generates one token at a time. Often memory-bandwidth limited because each new token reads cached keys/values.</p>
+      <p class="label">Memory bandwidth pressure</p><div class="meter"><div class="fill1"></div></div>
+      <p class="code">cached K/V + new token → next token → repeat</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Controls analogy</h2>
+    <p><b>Prefill</b> is like loading a full batch recipe and initializing all controller state. <b>Decode</b> is like a scan cycle that repeatedly uses retained state. <b>KV cache</b> is controller state retention: without it, every scan would reread the whole plant history.</p>
+  </section>
+
+  <section class="panel">
+    <h2>3. Why inference companies matter</h2>
+    <p>At scale, every millisecond and every cached tensor matters. Serving systems optimize batching, cache allocation, GPU memory, routing, fallbacks, and cost controls.</p>
+  </section>
+</main>
+</body>
+</html>
