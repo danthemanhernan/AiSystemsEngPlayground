@@ -6,33 +6,33 @@ Understand why enterprises route across many models; cost/latency/quality polici
 
 ## Core vocabulary
 
-- System boundary
-- Latency vs throughput
-- Compute-bound vs memory-bound
-- Offline training vs online inference
-- Deterministic control flow vs probabilistic model behavior
+- Task classifier: labels a request by intent, difficulty, risk, or context length.
+- Routing policy: explicit rules that map request attributes to a model.
+- Quality floor: minimum acceptable result quality for a task.
+- Fallback chain: ordered alternatives when a model fails or misses an SLO.
+- Cost-aware cache: reuse a valid prior result when the request and freshness policy allow it.
 
-## Controls/data-engineering analogy
+## Supply-chain analogy: choose the right subcontractor
 
-Treat the AI stack like a plant-wide control system:
+A routing layer is a procurement desk with a service catalog. A fast local model handles routine paperwork, a coding model handles software work, and a frontier reasoner handles exceptional cases. The desk must enforce quality floors, latency budgets, and fallback rules; “always choose the premium vendor” is not a policy, it is an expensive default.
 
-- The LLM is a complex controller with learned parameters.
-- The orchestrator is similar to supervisory control/MES logic.
-- Tools are external subsystems: historian, docs, alarms, APIs.
-- The inference engine is the runtime executing the controller efficiently.
-- Evals are your acceptance tests, FAT/SAT, and SPC charts.
+## Required lab: mock-model router
 
-## Required lab
-
-Build a local router that chooses between mock models using difficulty and cost.
+1. Run uv run python labs/07_model_router/router.py.
+2. Read the Model records: quality, latency, cost, and skills are the available contract terms.
+3. Trace route("summarize", 1) and route("debug", 4) by hand.
+4. Change max_latency_ms to 500; observe which candidate disappears.
+5. Raise the min_quality formula; record cost and quality changes.
+6. Add a route log showing whether the chosen model met the quality floor or was simply the best remaining candidate.
+7. Add a route for a safety-critical task that refuses the cheapest model unless a human review flag is set.
 
 ## Checkpoint questions
 
-1. What problem does this layer solve?
-2. What breaks when request volume increases 10x?
-3. What metric would you put on a dashboard?
-4. What is the cheapest acceptable solution, not just the most accurate one?
+1. Which request attributes should influence routing?
+2. What is the difference between a fallback and a second opinion?
+3. How would you detect routing drift as models change?
+4. When is caching unsafe?
 
 ## Stretch project
 
-Add observability: latency, cost estimate, success/failure classification, and a short design note explaining tradeoffs.
+Build a replay harness with labeled tasks and compare three policies: cheapest acceptable, lowest latency above a quality floor, and fixed premium model. Report cost, latency, and task success.

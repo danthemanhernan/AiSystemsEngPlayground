@@ -6,33 +6,36 @@ Integrate inference, routing, RAG, tools, MCP, and agents into a single producti
 
 ## Core vocabulary
 
-- System boundary
-- Latency vs throughput
-- Compute-bound vs memory-bound
-- Offline training vs online inference
-- Deterministic control flow vs probabilistic model behavior
+- Reference architecture: explicit boundaries and interfaces among model, data, tools, and users.
+- Golden task set: fixed scenarios used for regression and comparison.
+- Grounded diagnosis: conclusion tied to observed plant evidence.
+- Human-in-the-loop: a defined review or approval step, not an informal hope.
+- Operational readiness: deployability including SLOs, monitoring, security, rollback, and runbooks.
 
-## Controls/data-engineering analogy
+## Systems-engineering analogy: commissioning a new production cell
 
-Treat the AI stack like a plant-wide control system:
+The capstone is a commissioning package, not a chatbot demo. Requirements define what the assistant may claim or do; interfaces connect it to plant data; acceptance tests exercise normal and failure scenarios; operators review the results; and a runbook explains recovery. A polished answer without evidence is like a machine that passes a screen demo but fails its SAT.
 
-- The LLM is a complex controller with learned parameters.
-- The orchestrator is similar to supervisory control/MES logic.
-- Tools are external subsystems: historian, docs, alarms, APIs.
-- The inference engine is the runtime executing the controller efficiently.
-- Evals are your acceptance tests, FAT/SAT, and SPC charts.
+## Required lab: end-to-end factory assistant
 
-## Required lab
-
-End-to-end assistant: asks clarifying questions, queries simulated plant systems, diagnoses faults, cites evidence, and recommends next actions.
+1. Choose one fault domain, such as weld current, conveyor speed, or pump trips.
+2. Write five golden tasks: normal condition, known fault, missing data, conflicting signals, and unsafe-action request.
+3. Connect the assistant to the MCP-like tools server and a small manual/log corpus.
+4. Add retrieval with source IDs and require citations in every diagnosis.
+5. Add a router policy with a cheap default, escalation threshold, and fallback behavior.
+6. Implement an agent state machine with a maximum tool-call and time budget.
+7. Return a structured report: observed evidence, hypothesis, confidence, next safe check, and escalation status.
+8. Run the golden task set; record accuracy, citation validity, tool-call count, p95 latency, and cost estimate.
+9. Break one dependency at a time—model, retrieval, tool, or network—and verify the assistant fails safely.
+10. Package the architecture diagram, threat model, eval results, runbook, and demo script.
 
 ## Checkpoint questions
 
-1. What problem does this layer solve?
-2. What breaks when request volume increases 10x?
-3. What metric would you put on a dashboard?
-4. What is the cheapest acceptable solution, not just the most accurate one?
+1. What is the smallest useful system you can deploy safely?
+2. Which claims are evidence-backed, and which are model-generated suggestions?
+3. What is your rollback or human-escalation path?
+4. Which metric would cause you to stop a release?
 
 ## Stretch project
 
-Add observability: latency, cost estimate, success/failure classification, and a short design note explaining tradeoffs.
+Add continuous evaluation from anonymized operator feedback, a canary deployment policy, and an incident review template that links each failure to a specific layer or control.

@@ -6,33 +6,33 @@ Understand HBM, tensor cores, NCCL, tensor parallelism, pipeline parallelism, da
 
 ## Core vocabulary
 
-- System boundary
-- Latency vs throughput
-- Compute-bound vs memory-bound
-- Offline training vs online inference
-- Deterministic control flow vs probabilistic model behavior
+- **HBM bandwidth:** rate at which accelerator memory can feed computation.
+- **Tensor core:** specialized hardware for matrix operations.
+- **Tensor parallelism:** split individual layer tensors across devices.
+- **Pipeline parallelism:** place different model stages on different devices.
+- **NCCL collective:** high-speed multi-GPU communication primitive.
 
-## Controls/data-engineering analogy
+## Distributed-systems analogy: a production line across buildings
 
-Treat the AI stack like a plant-wide control system:
+Tensor parallelism divides one large machine across several buildings; every workpiece may require synchronized handoffs. Pipeline parallelism assigns consecutive stations to different buildings; bubbles appear while the line fills and drains. Data parallelism duplicates the full machine and sends different jobs to each copy. The fastest design is the one whose communication and memory costs fit the workload.
 
-- The LLM is a complex controller with learned parameters.
-- The orchestrator is similar to supervisory control/MES logic.
-- Tools are external subsystems: historian, docs, alarms, APIs.
-- The inference engine is the runtime executing the controller efficiently.
-- Evals are your acceptance tests, FAT/SAT, and SPC charts.
+## Required lab: local inference server and token benchmark
 
-## Required lab
-
-Deploy a local inference server and benchmark tokens/sec.
+1. Choose a small model/runtime that fits your hardware; record model size, quantization, and context length.
+2. Start the server with an OpenAI-compatible endpoint.
+3. Send one short prompt and confirm the response format.
+4. Send a prompt with a known output length; measure TTFT and total time.
+5. Repeat at concurrency `1`, `2`, `4`, and `8`; calculate output tokens/sec.
+6. Record GPU memory usage and note when throughput stops scaling.
+7. Write whether the bottleneck appears compute, memory, host transfer, or queueing.
 
 ## Checkpoint questions
 
-1. What problem does this layer solve?
-2. What breaks when request volume increases 10x?
-3. What metric would you put on a dashboard?
-4. What is the cheapest acceptable solution, not just the most accurate one?
+1. When does HBM bandwidth matter more than arithmetic throughput?
+2. Which parallelism strategy increases communication on every layer?
+3. What does a pipeline bubble represent?
+4. Which serving metric would you optimize first for an interactive assistant?
 
 ## Stretch project
 
-Add observability: latency, cost estimate, success/failure classification, and a short design note explaining tradeoffs.
+Run the same benchmark with two batch sizes or quantization settings and produce a small throughput/latency/memory tradeoff table.

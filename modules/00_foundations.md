@@ -6,33 +6,35 @@ Set up the workspace; understand the stack from app -> router -> inference engin
 
 ## Core vocabulary
 
-- System boundary
-- Latency vs throughput
-- Compute-bound vs memory-bound
-- Offline training vs online inference
-- Deterministic control flow vs probabilistic model behavior
+- **System boundary:** the components, data, and responsibilities included in the design.
+- **Control plane vs data plane:** decisions about where/how to run work versus the work itself.
+- **Latency, throughput, and saturation:** response time, work completed per unit time, and the point where queues grow.
+- **Training vs inference:** learning parameters from historical data versus using fixed parameters on a live request.
+- **Deterministic vs probabilistic behavior:** software rules can be repeatable even when model output is uncertain.
 
-## Controls/data-engineering analogy
+## Systems analogy: a plant operating model
 
-Treat the AI stack like a plant-wide control system:
+Treat an AI application like a plant with layers of responsibility. The HMI receives the operator’s request; supervisory logic decides which assets or data sources to inspect; the runtime schedules numerical work; sensors and historians supply evidence; and acceptance tests define what “good” means. The model is not the entire plant—it is one decision component inside the operating model.
 
-- The LLM is a complex controller with learned parameters.
-- The orchestrator is similar to supervisory control/MES logic.
-- Tools are external subsystems: historian, docs, alarms, APIs.
-- The inference engine is the runtime executing the controller efficiently.
-- Evals are your acceptance tests, FAT/SAT, and SPC charts.
+Use this analogy to ask: who owns the decision, what evidence is available, where does work queue, and what happens when a subsystem is unavailable?
 
-## Required lab
+## Required lab: smoke tests and an architecture sketch
 
-Run lab smoke tests; draw your own AI system architecture for a factory assistant.
+1. From the repository root, run `uv run python labs/01_tokenization/token_inspector.py`.
+2. Run `uv run python labs/02_attention_numpy/self_attention.py` and confirm it prints score, weight, and output matrices.
+3. Run `uv run python labs/03_sampling/toy_sampler.py` and compare the three temperatures.
+4. Draw `user/app → orchestrator → router → inference engine → GPU`, then add tools beside the orchestrator.
+5. Mark one system boundary: for example, “we operate the orchestrator and tool server; the hosted model is external.”
+6. Add three dashboard metrics: p95 latency, cost/request, and grounded-answer success rate.
+7. Write one failure path: “historian unavailable → state uncertainty and ask the operator to verify.”
 
 ## Checkpoint questions
 
-1. What problem does this layer solve?
-2. What breaks when request volume increases 10x?
-3. What metric would you put on a dashboard?
-4. What is the cheapest acceptable solution, not just the most accurate one?
+1. What belongs inside your system boundary, and why?
+2. Which layer controls policy, and which layer performs numerical execution?
+3. What would saturation look like on a dashboard?
+4. Which parts must remain deterministic around a probabilistic model?
 
 ## Stretch project
 
-Add observability: latency, cost estimate, success/failure classification, and a short design note explaining tradeoffs.
+Create a one-page design note with a request sequence diagram, an SLO, an estimated cost model, a failure taxonomy, and a short argument for the cheapest acceptable architecture.

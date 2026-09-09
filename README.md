@@ -1,6 +1,8 @@
-# AI Systems Engineering Course
+# AI Systems Engineering Playground
 
-A hands-on roadmap for understanding how modern AI systems are trained, served, routed, optimized, and used in production. Built for a controls/data engineer who already knows basic ML/DL and wants practical systems-level mastery.
+A living engineering textbook, lab manual, reference implementation, and portfolio for understanding how modern AI systems are designed, built, operated, and improved in production. Built for a controls/data engineer who already knows basic ML/DL and wants practical systems-level mastery.
+
+The repository teaches stable engineering principles first, then implements them with practices and tools current at the time each lesson is reviewed. It is intentionally designed to evolve rather than become a frozen tutorial.
 
 ## End-state capabilities
 
@@ -24,6 +26,8 @@ Each module has:
 - Checkpoints
 - Stretch projects
 
+The full lesson contract is in [`docs/lesson-template.md`](docs/lesson-template.md). New or substantially revised lessons must separate **Stable Concepts** from **Current State of the Industry**, include review metadata, and end with a design review and runnable evidence.
+
 ## Quick start
 
 ```bash
@@ -36,22 +40,20 @@ python labs/05_kv_cache/toy_kv_cache.py
 python labs/06_batching_sim/continuous_batching_sim.py
 ```
 
+With the checked-in `uv` project configuration, the preferred workflow is `uv sync` followed by `uv run ...`. The older virtualenv and `requirements.txt` path remains available for portability.
+
 ## Roadmap
 
 | Phase | Module | Build output |
 |---|---|---|
-| 0 | Environment + mental model | Repo, Python env, GPU/cloud notes |
-| 1 | Transformer internals | NumPy attention + tiny transformer |
-| 2 | LLM inference | Token/prefill/decode/KV/cache visualizations |
-| 3 | Inference scheduling | Continuous batching + queueing simulator |
-| 4 | Production serving | Local OpenAI-compatible inference endpoint |
-| 5 | Model routing | Nexus-style router with cost/latency/quality policy |
-| 6 | RAG + embeddings | Factory-doc Q&A over manuals/logs |
-| 7 | MCP + tools | Your own MCP server for historian/tags/docs |
-| 8 | Agents | Troubleshooting agent with tools and memory |
-| 9 | RL for reasoning | Verifier/reward loop and toy RL fine-tuning concepts |
-| 10 | Multimodal + robotics | Gauge/HMI screenshot reasoning + robot policy overview |
-| 11 | Capstone | Factory AI Engineer |
+| 00 | Foundations | System map, boundaries, environments, and measurements |
+| 01–02 | Transformer foundations | Attention, tokenization, and generation mechanisms |
+| 03–07 | Runtime systems | Inference pipeline, scheduling, serving, and routing |
+| 08–10 | Context and action | RAG, MCP/tools, and bounded agent workflows |
+| 11–12 | Reliability and modalities | Reasoning optimization, multimodal systems, and robotics interfaces |
+| 13 | Capstone | Factory AI Engineer |
+
+The canonical curriculum, dependencies, and sequencing live in [`docs/roadmap.md`](docs/roadmap.md). The numbered files in `modules/` are the current lesson set; the roadmap is the source of truth for what each module must produce.
 
 ## Suggested cadence
 
@@ -67,3 +69,23 @@ python labs/06_batching_sim/continuous_batching_sim.py
 - `lessons/html/`: visual lesson pages
 - `slides/`: visual overview deck
 - `projects/`: final project scaffolds
+
+## Projects
+
+- [`Industrial RAG`](projects/industrial_rag/README.md): evidence-grounded retrieval over manuals, logs, and historian-style events.
+- [`Industrial Edge Framework`](projects/industrial_edge_framework/README.md): a safety-conscious edge architecture for plant connectivity, local inference, buffering, observability, and cloud synchronization.
+- [`Factory AI Engineer`](projects/capstone_factory_ai_engineer/README.md): the integrated capstone.
+
+## Governance
+
+- [`docs/architecture.md`](docs/architecture.md): target platform and curriculum architecture.
+- [`docs/lesson-template.md`](docs/lesson-template.md): required lesson and lab standard.
+- [`docs/research-policy.md`](docs/research-policy.md): source priority, claims, and review rules.
+- [`docs/adr/README.md`](docs/adr/README.md): architecture decision record process.
+- [`docs/weekly-cadence.md`](docs/weekly-cadence.md): the repeatable learning and shipping loop.
+
+## Current review baseline
+
+**Last reviewed:** September 2026
+**Technology snapshot:** current implementation guidance is reviewed separately from timeless concepts.
+**Maturity:** curriculum and labs are active; production deployment claims require project-specific validation.

@@ -6,33 +6,33 @@ Understand the two-stage inference path, why prefill is compute-heavy, why decod
 
 ## Core vocabulary
 
-- System boundary
-- Latency vs throughput
-- Compute-bound vs memory-bound
-- Offline training vs online inference
-- Deterministic control flow vs probabilistic model behavior
+- **Prefill:** processing all prompt tokens to initialize model state.
+- **Decode:** generating output one token at a time.
+- **KV cache:** stored attention keys and values for tokens already processed.
+- **Time to first token (TTFT):** delay before streaming begins.
+- **Inter-token latency (ITL):** time between generated tokens.
 
-## Controls/data-engineering analogy
+## Dataflow analogy: compile once, execute many times
 
-Treat the AI stack like a plant-wide control system:
+Prefill is like compiling a batch recipe: read the full input and prepare intermediate state. Decode is like executing the next operation repeatedly while retaining the compiled state. Recomputing the entire history for every output token is like recompiling the recipe before every machine cycle.
 
-- The LLM is a complex controller with learned parameters.
-- The orchestrator is similar to supervisory control/MES logic.
-- Tools are external subsystems: historian, docs, alarms, APIs.
-- The inference engine is the runtime executing the controller efficiently.
-- Evals are your acceptance tests, FAT/SAT, and SPC charts.
+## Required lab: toy KV cache
 
-## Required lab
-
-Implement a toy KV cache and compare recompute vs cache timing.
+1. Run `uv run python labs/05_kv_cache/toy_kv_cache.py`.
+2. Identify the `recompute` loop: it processes `prompt_tokens + t` on every step.
+3. Identify the cached path: it computes the prompt once, then calls `compute_kv(1)` for each new token.
+4. Record the printed speedup; repeat once and explain why wall-clock values vary.
+5. Reduce `prompt_tokens` to `100` and compare the speedup; then raise it to `1600`.
+6. Explain why cache memory grows with sequence length even as compute per new token falls.
+7. Add a printed estimate of cache rows: `prompt_tokens + generated_tokens`.
 
 ## Checkpoint questions
 
-1. What problem does this layer solve?
-2. What breaks when request volume increases 10x?
-3. What metric would you put on a dashboard?
-4. What is the cheapest acceptable solution, not just the most accurate one?
+1. Which stage affects TTFT most directly?
+2. Why does decode often become memory-bandwidth-sensitive?
+3. What is the tradeoff between cache speed and GPU memory?
+4. What happens when the cache no longer fits?
 
 ## Stretch project
 
-Add observability: latency, cost estimate, success/failure classification, and a short design note explaining tradeoffs.
+Instrument prompt processing and decode separately, report TTFT and average ITL, and compare cache behavior for short versus long prompts.

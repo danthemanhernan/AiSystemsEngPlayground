@@ -1,6 +1,6 @@
 # Labs
 
-Run from repo root after installing requirements.
+Run from repo root after installing requirements. Prefer `uv sync` and `uv run`; the examples below also work in a conventional virtualenv.
 
 ```bash
 python labs/01_tokenization/token_inspector.py
@@ -16,3 +16,5 @@ The MCP-like server lab requires FastAPI:
 ```bash
 uvicorn labs.mcp_like_server.server:app --reload
 ```
+
+Every new lab should document its inputs, expected output, failure mode, test command, and one measurement. Labs are intentionally small; production concerns belong in the associated project or module design review.

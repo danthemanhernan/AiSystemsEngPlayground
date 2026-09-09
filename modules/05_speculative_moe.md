@@ -6,33 +6,33 @@ Understand draft/verify decoding, acceptance rates, sparse expert routing, exper
 
 ## Core vocabulary
 
-- System boundary
-- Latency vs throughput
-- Compute-bound vs memory-bound
-- Offline training vs online inference
-- Deterministic control flow vs probabilistic model behavior
+- **Draft model:** a smaller model proposing several future tokens.
+- **Verifier/target model:** the larger model checking the proposal.
+- **Acceptance rate:** fraction of drafted tokens accepted by the target.
+- **Expert router:** a learned gate selecting a small subset of MLP experts.
+- **Capacity factor:** allowance for how many tokens an expert can receive before overflow handling.
 
-## Controls/data-engineering analogy
+## Manufacturing analogy: provisional work and specialist cells
 
-Treat the AI stack like a plant-wide control system:
+Speculative decoding is provisional work: a fast junior operator fills out the next few steps, while a senior inspector verifies them in a single pass. Accepted work saves time; rejected work is replaced. Mixture of Experts is a factory with specialist cells: a routing gate sends each part to a few relevant cells instead of every cell, but overloaded cells create a capacity problem.
 
-- The LLM is a complex controller with learned parameters.
-- The orchestrator is similar to supervisory control/MES logic.
-- Tools are external subsystems: historian, docs, alarms, APIs.
-- The inference engine is the runtime executing the controller efficiently.
-- Evals are your acceptance tests, FAT/SAT, and SPC charts.
+## Required lab: simplified speculative decoder and MoE router
 
-## Required lab
-
-Implement a simplified speculative decoder and an MoE routing simulator.
+1. Create a tiny vocabulary and a deterministic draft sequence.
+2. Create a target function that accepts a draft token only when it matches the target’s highest-probability token.
+3. Run with draft lengths `1`, `3`, and `5`; count accepted tokens and target calls.
+4. Add a noisy draft model and observe how acceptance rate affects speedup.
+5. For MoE, create four experts with labels: `syntax`, `math`, `controls`, and `general`.
+6. Route ten synthetic tokens to their top-1 and top-2 experts; count load per expert.
+7. Add a capacity limit and report overflowed tokens.
 
 ## Checkpoint questions
 
-1. What problem does this layer solve?
-2. What breaks when request volume increases 10x?
-3. What metric would you put on a dashboard?
-4. What is the cheapest acceptable solution, not just the most accurate one?
+1. Why can speculative decoding help without changing the target model’s answer distribution?
+2. When does a low acceptance rate erase the benefit?
+3. Why does sparse expert routing reduce compute but increase communication and load-balancing concerns?
+4. What does capacity factor protect?
 
 ## Stretch project
 
-Add observability: latency, cost estimate, success/failure classification, and a short design note explaining tradeoffs.
+Compare top-1 and top-2 routing under skewed traffic, then add an auxiliary load-balancing penalty or overflow policy.

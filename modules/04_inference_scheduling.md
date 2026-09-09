@@ -6,33 +6,33 @@ Understand serving throughput, latency, request interleaving, token budgets, bac
 
 ## Core vocabulary
 
-- System boundary
-- Latency vs throughput
-- Compute-bound vs memory-bound
-- Offline training vs online inference
-- Deterministic control flow vs probabilistic model behavior
+- **Batch:** requests processed together in one runtime step.
+- **Continuous batching:** add and remove requests between decode steps.
+- **Queueing delay:** time waiting before service begins.
+- **Backpressure:** a signal that admission must slow because capacity is full.
+- **p95 latency and SLO:** tail response time and the promised service target.
 
-## Controls/data-engineering analogy
+## Operations analogy: a variable-length production line
 
-Treat the AI stack like a plant-wide control system:
+Each request is a job with an unknown number of workpieces (output tokens). Static batching waits for every job in a batch to finish, leaving empty stations when short jobs finish early. Continuous batching admits new jobs into open stations at each cycle. Backpressure is the line stop that prevents an infinite queue from hiding the capacity limit.
 
-- The LLM is a complex controller with learned parameters.
-- The orchestrator is similar to supervisory control/MES logic.
-- Tools are external subsystems: historian, docs, alarms, APIs.
-- The inference engine is the runtime executing the controller efficiently.
-- Evals are your acceptance tests, FAT/SAT, and SPC charts.
+## Required lab: continuous batching simulator
 
-## Required lab
-
-Build a continuous batching simulator and compare policies.
+1. Run `uv run python labs/06_batching_sim/continuous_batching_sim.py`.
+2. Inspect `Request`: arrival time, remaining tokens, start, and end.
+3. Find `MAX_BATCH = 8`; run again with `MAX_BATCH = 4` and `16`.
+4. Compare average and p95 latency, not just total completion time.
+5. Change the random seed and note that a different arrival/service mix changes tail latency.
+6. Add a `max_queue` limit; count rejected or deferred requests once the limit is reached.
+7. Write a one-sentence policy: “Protect p95 latency by …” or “Maximize throughput by …”.
 
 ## Checkpoint questions
 
-1. What problem does this layer solve?
-2. What breaks when request volume increases 10x?
-3. What metric would you put on a dashboard?
-4. What is the cheapest acceptable solution, not just the most accurate one?
+1. Why can a larger batch improve throughput but worsen latency?
+2. Why is p95 more useful than average for an interactive SLO?
+3. What admission policy would protect urgent operator requests?
+4. What signal should trigger backpressure?
 
 ## Stretch project
 
-Add observability: latency, cost estimate, success/failure classification, and a short design note explaining tradeoffs.
+Implement shortest-remaining-processing-time and FIFO policies, then chart throughput, average latency, p95 latency, and rejection rate for the same request trace.
