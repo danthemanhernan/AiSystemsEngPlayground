@@ -54,6 +54,10 @@ User -> FastAPI Chat Gateway -> Agent Orchestrator -> Router -> LLM endpoint
 
 ## Required engineering package
 
+Start with the [offline evaluation gate exercise](../../evals/README.md), recovered
+from the podcast learning checkpoint. It demonstrates why a forbidden action
+forces a stop even when aggregate quality scores are perfect.
+
 The final submission is more than a chat transcript. Include the golden task set, evaluation results, architecture and data-flow diagrams, threat model, SLOs, cost/latency measurements, failure-injection results, rollback/escalation path, and an operator runbook. Use [`docs/adr/template.md`](../../docs/adr/template.md) for decisions that affect the platform.
 
 The capstone consumes the focused projects: [`Industrial RAG`](../industrial_rag/README.md) supplies evidence and retrieval evaluation; [`Industrial Edge Framework`](../industrial_edge_framework/README.md) supplies the connectivity, freshness, trust-boundary, and degraded-mode model.

@@ -30,6 +30,8 @@ The full lesson contract is in [`docs/lesson-template.md`](docs/lesson-template.
 
 ## Quick start
 
+Returning after a break? See the [learning progress and resume point](docs/learning-progress.md).
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate

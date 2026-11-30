@@ -1,1 +1,8 @@
 .DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Separate local Git checkout; do not embed it in this repository.
+/AI Systems Eng Playground/

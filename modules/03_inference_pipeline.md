@@ -19,12 +19,21 @@ Prefill is like compiling a batch recipe: read the full input and prepare interm
 ## Required lab: toy KV cache
 
 1. Run `uv run python labs/05_kv_cache/toy_kv_cache.py`.
-2. Identify the `recompute` loop: it processes `prompt_tokens + t` on every step.
-3. Identify the cached path: it computes the prompt once, then calls `compute_kv(1)` for each new token.
-4. Record the printed speedup; repeat once and explain why wall-clock values vary.
-5. Reduce `prompt_tokens` to `100` and compare the speedup; then raise it to `1600`.
-6. Explain why cache memory grows with sequence length even as compute per new token falls.
-7. Add a printed estimate of cache rows: `prompt_tokens + generated_tokens`.
+2. Identify `recompute_history`: it processes the prompt once, then the full growing history after each appended vector.
+3. Compare `grow_cache` (repeated `vstack`) with `preallocate_cache` (one allocation, then writes into row slices).
+4. Record the median timings; repeat and explain why wall-clock values vary.
+5. Run with `--prompt-tokens 100`, then `--prompt-tokens 1600`. Keep `--generated-tokens 80` fixed.
+6. Explain why cache memory grows with sequence length even as repeated K/V calculations are avoided.
+7. Compare printed final storage with cumulative bytes of old rows copied. These are different quantities.
+
+All three paths use identical vectors and weights and check their final caches
+against the same projection reference. This lab processes and caches every appended
+vector; it is not a complete generation loop. It omits attention, logits, and
+sampling. Its timings do not measure model TTFT or ITL. The corrected baseline
+includes prompt processing plus each appended position, so older timing and
+work-count examples are not directly comparable.
+
+See the [recorded cache-layout experiment](../lessons/module_3_cache_experiment.md).
 
 ## Checkpoint questions
 
