@@ -4,5 +4,22 @@ __pycache__/
 .pytest_cache/
 .venv/
 
+# Local credentials and machine-specific configuration.
+.env
+.env.*
+!.env.example
+!.env.*.example
+.aws/
+.ssh/
+.npmrc
+.pypirc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+node_modules/
+
 # Separate local Git checkout; do not embed it in this repository.
 /AI Systems Eng Playground/

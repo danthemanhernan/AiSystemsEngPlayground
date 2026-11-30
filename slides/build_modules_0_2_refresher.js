@@ -90,4 +90,4 @@ const qs = [['1', 'Where is the system boundary?', 'What do we own, and what is 
 qs.forEach((r,i)=>{ const y=1.75+i*1.15; s.addShape(S.ellipse,{x:0.95,y:y+0.06,w:0.55,h:0.55,fill:{color:C.cyan},line:{color:C.cyan}}); s.addText(r[0],{x:0.95,y:y+0.17,w:0.55,h:0.2,fontSize:15,bold:true,color:C.bg,align:'center',margin:0}); s.addText(r[1],{x:1.8,y:y,w:3.4,h:0.35,fontSize:20,bold:true,color:C.ink,margin:0}); s.addText(r[2],{x:5.35,y:y+0.03,w:6.2,h:0.3,fontSize:16,color:C.muted,margin:0,fit:'shrink'}); });
 s.addText('Next action: run Lab 1, explain the output aloud, then write the one-page architecture.', { x: 1.05, y: 6.45, w: 11.2, h: 0.3, fontSize: 17, color: C.gold, align: 'center', margin: 0 }); footer(s, n++); note(s, ['Local companion guide: lessons/modules_0_2_lab_1_learning_plan.md', 'Hugging Face Course: https://huggingface.co/learn/nlp-course/chapter1/1']);
 
-pptx.writeFile({ fileName: '/Users/danielhernandez/Documents/GitHub/AiSystemsEngPlayground/slides/modules_0_2_lab_1_refresher.pptx' });
+pptx.writeFile({ fileName: require('path').join(__dirname, 'modules_0_2_lab_1_refresher.pptx') });
